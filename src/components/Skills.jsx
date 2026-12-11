@@ -1,120 +1,103 @@
 import {
-  Code2, Palette, Braces, Atom, Server, Layers, Database, GitBranch,
-  Coffee, Leaf, Container, Terminal, FileCode2, Globe, Workflow, Table2,
-} from 'lucide-react'
+  SiPhp, SiLaravel, SiSpringboot, SiC, SiCplusplus, SiHtml5, SiCss,
+  SiJavascript, SiReact, SiTailwindcss, SiBootstrap, SiMysql,
+  SiPostgresql, SiGit, SiGithub, SiDocker,
+} from 'react-icons/si'
+import { FaJava } from 'react-icons/fa'
+import { TbApi, TbArrowsExchange, TbDatabaseCog, TbServer2, TbLayoutGrid, TbDatabase } from 'react-icons/tb'
 
 import Reveal from './Reveal'
 import SectionHead from './SectionHead'
+import LanguagesPanel from './Languages'
 
 const skillGroups = [
   {
     title: 'Backend Development',
-    description: 'Developing server-side applications and REST APIs.',
-    icon: Server,
-    featured: true,
-    span: 'md:col-span-2',
+    description: 'Server-side applications and REST APIs.',
+    icon: TbServer2,
+    accent: '#8b93ff',
     skills: [
-      { icon: FileCode2, name: 'PHP' },
-      { icon: Layers, name: 'Laravel' },
-      { icon: Coffee, name: 'Java' },
-      { icon: Leaf, name: 'Spring Boot' },
-      { icon: Terminal, name: 'C / C++' },
-      { icon: Server, name: 'REST API' },
+      { name: 'PHP', icon: SiPhp, color: '#777BB4' },
+      { name: 'Laravel', icon: SiLaravel, color: '#FF2D20' },
+      { name: 'Java', icon: FaJava, color: '#F89820' },
+      { name: 'Spring Boot', icon: SiSpringboot, color: '#6DB33F' },
+      { name: 'C', icon: SiC, color: '#A8B9CC' },
+      { name: 'C++', icon: SiCplusplus, color: '#00599C' },
+      { name: 'REST API', icon: TbApi, color: '#8b93ff' },
     ],
   },
   {
     title: 'Frontend Development',
-    description: 'Building responsive and interactive user interfaces.',
-    icon: Palette,
-    span: '',
+    description: 'Responsive, interactive user interfaces.',
+    icon: TbLayoutGrid,
+    accent: '#5eead4',
     skills: [
-      { icon: Code2, name: 'HTML5' },
-      { icon: Palette, name: 'CSS3' },
-      { icon: Braces, name: 'JavaScript' },
-      { icon: Atom, name: 'React' },
-      { icon: Layers, name: 'Tailwind CSS' },
-      { icon: Globe, name: 'Bootstrap' },
-      { icon: Workflow, name: 'Ajax' },
+      { name: 'HTML5', icon: SiHtml5, color: '#E34F26' },
+      { name: 'CSS3', icon: SiCss, color: '#1572B6' },
+      { name: 'JavaScript', icon: SiJavascript, color: '#F7DF1E' },
+      { name: 'React', icon: SiReact, color: '#61DAFB' },
+      { name: 'Tailwind CSS', icon: SiTailwindcss, color: '#06B6D4' },
+      { name: 'Bootstrap', icon: SiBootstrap, color: '#7952B3' },
+      { name: 'Ajax', icon: TbArrowsExchange, color: '#5eead4' },
     ],
   },
   {
     title: 'Database & Tools',
-    description: 'Managing data, version control, and development environments.',
-    icon: Database,
-    span: 'lg:col-span-3',
+    description: 'Data, version control, and tooling.',
+    icon: TbDatabase,
+    accent: '#f472b6',
     skills: [
-      { icon: Database, name: 'MySQL' },
-      { icon: Database, name: 'PostgreSQL' },
-      { icon: GitBranch, name: 'Git' },
-      { icon: GitBranch, name: 'GitHub' },
-      { icon: Container, name: 'Docker' },
-      { icon: Table2, name: 'Database Design' },
+      { name: 'MySQL', icon: SiMysql, color: '#4479A1' },
+      { name: 'PostgreSQL', icon: SiPostgresql, color: '#4169E1' },
+      { name: 'Git', icon: SiGit, color: '#F05032' },
+      { name: 'GitHub', icon: SiGithub, color: 'var(--black)' },
+      { name: 'Docker', icon: SiDocker, color: '#2496ED' },
+      { name: 'Database Design', icon: TbDatabaseCog, color: '#f472b6' },
     ],
   },
 ]
 
-function GroupCard({ group, index }) {
+function SkillGroup({ group }) {
   const GroupIcon = group.icon
 
   return (
-    <article
-      className={`group relative h-full overflow-hidden rounded-[var(--r)] border bg-white p-6 shadow-[var(--shadow)] transition-all duration-300 hover:-translate-y-1.5 motion-reduce:transition-none motion-reduce:hover:translate-y-0 sm:p-8 ${
-        group.featured
-          ? 'border-[var(--silver)] hover:border-black'
-          : 'border-[var(--alto)] hover:border-[var(--gray)]'
-      }`}
-    >
-      {/* Watermark number */}
-      <span
-        aria-hidden="true"
-        className="pointer-events-none absolute right-5 top-2 select-none font-[family-name:var(--font-heading)] text-7xl font-bold leading-none text-black/[0.05] sm:text-8xl"
-      >
-        {String(index + 1).padStart(2, '0')}
-      </span>
-
-      {/* Header */}
-      <div className="relative flex items-start gap-4">
-        <div
-          className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl ${
-            group.featured
-              ? 'bg-black text-white'
-              : 'bg-[rgba(217,217,217,0.4)] text-black'
-          }`}
+    <article className="skill-card relative h-full overflow-hidden rounded-[var(--r)] border border-[var(--line)] p-6 shadow-[var(--shadow)] backdrop-blur-[18px] transition-all duration-300 hover:-translate-y-1 hover:border-[var(--line-strong)] motion-reduce:transition-none motion-reduce:hover:translate-y-0 sm:p-7">
+      <div className="flex items-start gap-3.5">
+        <span
+          className="grid h-11 w-11 shrink-0 place-items-center rounded-xl border border-[var(--line)] bg-[var(--skill-chip-bg)]"
+          style={{ color: group.accent }}
         >
-          <GroupIcon size={22} strokeWidth={1.7} aria-hidden="true" />
-        </div>
+          <GroupIcon size={23} strokeWidth={1.7} aria-hidden="true" />
+        </span>
 
-        <div className="min-w-0 pr-10">
-          <p className="mb-1 font-[family-name:var(--font-heading)] text-[10px] font-semibold tracking-[0.18em] text-[color:var(--muted)]">
-            {String(group.skills.length).padStart(2, '0')} TECHNOLOGIES
-          </p>
-          <h3 className="text-lg font-semibold tracking-[0.02em]">
+        <div className="min-w-0">
+          <h3 className="font-[family-name:var(--font-heading)] text-[1.18rem] font-semibold tracking-[0.01em]">
             {group.title}
           </h3>
-          <p className="mt-1.5 text-sm leading-relaxed text-[color:var(--muted)]">
+          <p className="mt-1 text-[14.5px] leading-relaxed text-[color:var(--muted)]">
             {group.description}
           </p>
         </div>
       </div>
 
-      {/* Skill chips */}
-      <ul className="relative mt-7 flex flex-wrap gap-2.5">
-        {group.skills.map(({ icon: Icon, name }) => (
+      <ul className="mt-5 grid grid-cols-2 gap-2">
+        {group.skills.map(({ name, icon: Icon, color }) => (
           <li
             key={name}
-            className="inline-flex items-center gap-2 rounded-full border border-[var(--alto)] bg-[#f5f5f5] px-4 py-2.5 font-[family-name:var(--font-heading)] text-[13px] font-medium transition-all duration-200 hover:-translate-y-0.5 hover:border-black hover:bg-black hover:text-white motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+            className="skill-item flex items-center gap-2.5 rounded-xl border border-[var(--line)] px-3.5 py-3 transition-all duration-200 hover:-translate-y-0.5 hover:border-[var(--line-strong)] motion-reduce:transition-none motion-reduce:hover:translate-y-0"
           >
-            <Icon size={16} strokeWidth={1.7} aria-hidden="true" className="shrink-0" />
-            {name}
+            <Icon
+              size={19}
+              style={{ color }}
+              className="shrink-0"
+              aria-hidden="true"
+            />
+            <span className="truncate text-[14px] font-medium text-[color:var(--muted)]">
+              {name}
+            </span>
           </li>
         ))}
       </ul>
-
-      {/* Bottom hover bar (same as your .card::after) */}
-      <span
-        aria-hidden="true"
-        className="absolute inset-x-0 bottom-0 h-1 origin-left scale-x-0 bg-gradient-to-r from-black to-[var(--gray)] transition-transform duration-500 group-hover:scale-x-100"
-      />
     </article>
   )
 }
@@ -122,21 +105,26 @@ function GroupCard({ group, index }) {
 export default function Skills() {
   return (
     <section id="skills" className="section container">
-      <SectionHead eyebrow="WHAT I WORK WITH" title="TECHNICAL SKILLS" />
+      <SectionHead
+        eyebrow="SKILLS & LANGUAGES"
+        title="TECHNICAL SKILLS"
+        sub="The languages, frameworks, and tools I have studied, practiced, and used throughout my software development journey."
+      />
 
-      <p className="mx-auto -mt-6 mb-12 max-w-xl text-center text-[15px] leading-relaxed text-[color:var(--muted)]">
-        Technologies and tools I have studied, practiced, and used throughout
-        my software development journey.
-      </p>
+      <div className="mb-12">
+        <h3 className="skill-subhead">Programming Languages</h3>
+        <LanguagesPanel />
+      </div>
 
-      <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-        {skillGroups.map((group, i) => (
-          <div key={group.title} className={`${group.span} [&>*]:h-full`}>
-            <Reveal delay={i * 0.12}>
-              <GroupCard group={group} index={i} />
+      <div>
+        <h3 className="skill-subhead">Frameworks &amp; Tools</h3>
+        <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+          {skillGroups.map((group, i) => (
+            <Reveal key={group.title} delay={i * 0.12} className="h-full">
+              <SkillGroup group={group} />
             </Reveal>
-          </div>
-        ))}
+          ))}
+        </div>
       </div>
     </section>
   )
