@@ -7,13 +7,13 @@ const education = [
   {
     title: 'Bachelor of Computer Science',
     place: 'Royal University of Phnom Penh (RUPP)',
-    period: '2024 – Present',
+    period: '2025 – Present',
     text: 'Studying computer science with a focus on programming, software development, database systems, networking, data structures, and application development.',
   },
   {
     title: 'Bachelor of Arts in Teaching English as a Second Language (TSOL)',
     place: 'Faculty of Pali, Sanskrit and Foreign Languages (PSBU)',
-    period: '2024 – Present',
+    period: '2025 – Present',
     text: 'Studying English language skills, communication, academic reading, and writing.',
   },
   {
@@ -34,7 +34,7 @@ const experience = [
   {
     title: 'Software Development Trainee',
     place: 'ETEC Center',
-    period: '2024 – 2026',
+    period: '2025 – 2026',
     text: 'Completed hands-on programming training covering C/C++, Java, HTML, CSS, JavaScript, React, PHP, MySQL, AJAX, and Laravel.',
   },
   {

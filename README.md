@@ -1,9 +1,36 @@
-# Black, White & Gray Portfolio (React + Vite + Framer Motion)
+# Meng Chantrakboth — Portfolio
 
-    npm install
-    npm run dev
-    npm run build
+A dark/light, glassmorphism developer portfolio built with React, Vite, Tailwind CSS, Framer Motion, and React Icons.
 
-Replace: contact info in `Footer.jsx` / `Contact.jsx`, social links in `Socials.jsx`, project images in
-`Portfolio.jsx`, profile photo via the `src` prop of `<Avatar />` (`Hero.jsx`, `About.jsx`), and add `public/cv.pdf`.
-Palette tokens are the CSS variables at the top of `src/styles/global.css`.
+## Scripts
+
+```bash
+npm install
+npm run dev      # local dev server
+npm run build    # production build
+npm run preview  # preview the production build
+```
+
+## Features
+
+- Dark and light themes with a navbar toggle (saved to `localStorage`, defaults to system preference)
+- Animated glass background, scroll reveals, and magnetic buttons
+- Sections: Hero, Services, About, Resume, Portfolio, Technical Skills, Programming Languages, Contact
+- Responsive layout with reduced-motion support
+
+## Customize
+
+- **Personal info / links:** `src/components/Contact.jsx`, `Footer.jsx`, `Socials.jsx`
+- **Projects:** `src/components/Portfolio.jsx`
+- **Skills & languages:** `src/components/Skills.jsx`, `Languages.jsx`
+- **Resume / CV:** replace `public/cv.pdf`
+- **Photo:** replace `public/profile1.webp` and keep the `Avatar` component defaults
+- **Theme colors & tokens:** CSS variables at the top of `src/styles/global.css` (`:root` and `[data-theme="light"]`)
+- **Social preview image:** replace `public/og.png`
+
+## Assets
+
+- `public/cv.pdf` — downloadable CV
+- `public/profile1.webp` — profile photo
+- `public/og.png` — Open Graph preview
+- `public/favicon.svg` — site icon

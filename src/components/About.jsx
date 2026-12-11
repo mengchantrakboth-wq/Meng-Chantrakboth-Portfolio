@@ -24,7 +24,7 @@ export default function About() {
           <strong className="grad font-[family-name:var(--font-heading)] text-[2rem] leading-none">
             CS
           </strong>
-          <span className="font-[family-name:var(--font-body)] text-xs text-[color:var(--muted)]">
+          <span className="font-[family-name:var(--font-body)] text-sm text-[color:var(--muted)]">
             Computer Science Student
           </span>
         </div>
@@ -38,7 +38,7 @@ export default function About() {
           Passionate about building reliable software and backend systems.
         </h2>
 
-        <div className="mb-6 mt-3.5 max-w-[520px] space-y-4 font-[family-name:var(--font-body)] text-base leading-[1.85] text-[color:var(--muted)] max-[760px]:text-[0.94rem]">
+        <div className="mb-6 mt-3.5 max-w-[520px] space-y-4 font-[family-name:var(--font-body)] text-[1.04rem] leading-[1.85] text-[color:var(--muted)] max-[760px]:text-[0.94rem]">
           <p>
             I'm a Computer Science student at the Royal University of Phnom
             Penh with a strong interest in backend development and software
@@ -65,9 +65,9 @@ export default function About() {
           {points.map((p) => (
             <li
               key={p}
-              className="flex items-center gap-3 font-[family-name:var(--font-body)] text-[0.92rem]"
+              className="flex items-center gap-3 font-[family-name:var(--font-body)] text-[1rem]"
             >
-              <span className="grid h-6 w-6 shrink-0 place-items-center rounded-lg bg-black text-white">
+              <span className="grid h-6 w-6 shrink-0 place-items-center rounded-lg bg-[var(--accent)] text-[#07070b]">
                 <Check size={14} strokeWidth={3} aria-hidden="true" />
               </span>
               {p}

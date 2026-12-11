@@ -1,9 +1,8 @@
-import { Facebook, Pin } from 'lucide-react'
+import { Facebook, Github } from 'lucide-react'
 
-// Placeholder links - replace with your own profiles.
 const items = [
   [Facebook, 'Facebook', 'https://www.facebook.com/meng.chantrakboth'],
-  [Pin, 'Pinterest', 'https://pinterest.com/your-username'],
+  [Github, 'GitHub', 'https://github.com/mengchantrakboth-wq'],
 ]
 
 export default function Socials() {

@@ -1,12 +1,11 @@
 
-import { Mail, Facebook, Github, Linkedin } from 'lucide-react'
+import { Mail, Facebook, Github } from 'lucide-react'
 
 // Replace placeholder links with your actual profiles.
 const contact = [
-  [Mail, 'Email', 'mailto:your-email@example.com'],
+  [Mail, 'mengchantrakboth@gmail.com', 'mailto:mengchantrakboth@gmail.com'],
   [Github, 'GitHub', 'https://github.com/mengchantrakboth-wq'],
-  [Facebook, 'Facebook', 'https://facebook.com/your-username'],
-  [Linkedin, 'LinkedIn', 'https://linkedin.com/in/your-username'],
+  [Facebook, 'Facebook', 'https://www.facebook.com/meng.chantrakboth'],
 ]
 
 export default function Footer() {
