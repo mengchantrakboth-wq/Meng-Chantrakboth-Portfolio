@@ -1,13 +1,18 @@
-import { Server, Database, Code2 } from 'lucide-react'
 import Reveal from './Reveal'
 import SectionHead from './SectionHead'
 import { container, section } from '../lib/ui'
+import { Server, Monitor, Database, Code2, AppWindow, Lightbulb } from 'lucide-react'
 
 const services = [
   {
     icon: Server,
     title: 'WEB DEVELOPMENT',
     text: 'Building reliable and scalable web applications using Java, Spring Boot, Laravel and modern web technologies.',
+  },
+  {
+    icon: Monitor,
+    title: 'FRONTEND DEVELOPMENT',
+    text: 'Creating responsive and user-friendly interfaces with React.js, using reusable components, clean layouts and smooth navigation.',
   },
   {
     icon: Database,
@@ -18,6 +23,16 @@ const services = [
     icon: Code2,
     title: 'REST API DEVELOPMENT',
     text: 'Developing secure and well-structured RESTful APIs with authentication, validation, error handling and seamless frontend integration.',
+  },
+  {
+    icon: AppWindow,
+    title: 'DESKTOP APPLICATIONS',
+    text: 'Developing practical desktop applications with Java Swing, applying object-oriented programming to manage everyday business tasks.',
+  },
+  {
+    icon: Lightbulb,
+    title: 'PROBLEM ANALYSIS',
+    text: 'Analyzing requirements, breaking complex problems into smaller tasks and planning clear, practical solutions before building.',
   },
 ]
 

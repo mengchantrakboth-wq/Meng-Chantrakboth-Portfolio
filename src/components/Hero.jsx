@@ -65,7 +65,7 @@ export default function Hero() {
       <motion.div variants={stack} initial="hidden" animate="show">
         <motion.span variants={item} className={badge}>
           <i className="inline-block h-[7px] w-[7px] shrink-0 animate-[pulse_2.5s_ease-in-out_infinite] rounded-full bg-accent-2 shadow-[0_0_10px_var(--accent-2)]" />{" "}
-          WEB DEVELOPER
+          FULL-STACK WEB DEVELOPER
         </motion.span>
 
         <motion.h1
@@ -79,7 +79,7 @@ export default function Hero() {
           variants={item}
           className="font-heading text-[clamp(1.05rem,2.2vw,1.35rem)] font-medium leading-[1.4] text-ink opacity-85"
         >
-          Computer Science Student &amp; Web Developer
+          Full-Stack Web Developer
         </motion.h2>
 
         <motion.p
