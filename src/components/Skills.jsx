@@ -9,6 +9,7 @@ import { TbApi, TbArrowsExchange, TbDatabaseCog, TbServer2, TbLayoutGrid, TbData
 import Reveal from './Reveal'
 import SectionHead from './SectionHead'
 import LanguagesPanel from './Languages'
+import { container, section } from '../lib/ui'
 
 const skillGroups = [
   {
@@ -57,34 +58,37 @@ const skillGroups = [
   },
 ]
 
+const subhead =
+  "mb-[18px] flex items-center gap-3 font-mono text-[0.8rem] font-medium uppercase tracking-[0.14em] text-muted after:h-px after:flex-1 after:bg-line after:content-['']"
+
 function SkillGroup({ group }) {
   const GroupIcon = group.icon
 
   return (
-    <article className="skill-card relative h-full overflow-hidden rounded-[var(--r)] border border-[var(--line)] p-6 shadow-[var(--shadow)] backdrop-blur-[18px] transition-all duration-300 hover:-translate-y-1 hover:border-[var(--line-strong)] motion-reduce:transition-none motion-reduce:hover:translate-y-0 sm:p-7">
-      <div className="flex items-start gap-3.5">
+    <article className="relative h-full overflow-hidden rounded-card border border-line bg-skill-card p-6 shadow-soft backdrop-blur-[18px] transition-all duration-300 hover:-translate-y-1 hover:border-line-strong hover:bg-skill-card-hover motion-reduce:transition-none motion-reduce:hover:translate-y-0 max-[480px]:p-5 sm:p-7">
+      <div className="flex items-start gap-3.5 max-[480px]:gap-[11px]">
         <span
-          className="grid h-11 w-11 shrink-0 place-items-center rounded-xl border border-[var(--line)] bg-[var(--skill-chip-bg)]"
+          className="grid h-11 w-11 shrink-0 place-items-center rounded-xl border border-line bg-skill-chip max-[480px]:h-10 max-[480px]:w-10"
           style={{ color: group.accent }}
         >
           <GroupIcon size={23} strokeWidth={1.7} aria-hidden="true" />
         </span>
 
         <div className="min-w-0">
-          <h3 className="font-[family-name:var(--font-heading)] text-[1.18rem] font-semibold tracking-[0.01em]">
+          <h3 className="font-heading text-[1.08rem] font-semibold tracking-[0.01em] max-[480px]:text-[0.95rem]">
             {group.title}
           </h3>
-          <p className="mt-1 text-[14.5px] leading-relaxed text-[color:var(--muted)]">
+          <p className="mt-1 text-[14.5px] leading-relaxed text-muted max-[480px]:text-[0.8rem]">
             {group.description}
           </p>
         </div>
       </div>
 
-      <ul className="mt-5 grid grid-cols-2 gap-2">
+      <ul className="mt-5 grid grid-cols-2 gap-2 max-[480px]:gap-2">
         {group.skills.map(({ name, icon: Icon, color }) => (
           <li
             key={name}
-            className="skill-item flex items-center gap-2.5 rounded-xl border border-[var(--line)] px-3.5 py-3 transition-all duration-200 hover:-translate-y-0.5 hover:border-[var(--line-strong)] motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+            className="flex items-center gap-2.5 rounded-xl border border-line bg-transparent px-3.5 py-3 transition-all duration-200 hover:-translate-y-0.5 hover:border-line-strong hover:bg-skill-chip motion-reduce:transition-none motion-reduce:hover:translate-y-0 max-[480px]:px-[11px] max-[480px]:py-2.5"
           >
             <Icon
               size={19}
@@ -92,7 +96,7 @@ function SkillGroup({ group }) {
               className="shrink-0"
               aria-hidden="true"
             />
-            <span className="truncate text-[14px] font-medium text-[color:var(--muted)]">
+            <span className="truncate text-[14px] font-medium text-muted max-[480px]:text-[0.8rem]">
               {name}
             </span>
           </li>
@@ -104,7 +108,7 @@ function SkillGroup({ group }) {
 
 export default function Skills() {
   return (
-    <section id="skills" className="section container">
+    <section id="skills" className={`${section} ${container}`}>
       <SectionHead
         eyebrow="SKILLS & LANGUAGES"
         title="TECHNICAL SKILLS"
@@ -112,12 +116,12 @@ export default function Skills() {
       />
 
       <div className="mb-12">
-        <h3 className="skill-subhead">Programming Languages</h3>
+        <h3 className={subhead}>Programming Languages</h3>
         <LanguagesPanel />
       </div>
 
       <div>
-        <h3 className="skill-subhead">Frameworks &amp; Tools</h3>
+        <h3 className={subhead}>Frameworks &amp; Tools</h3>
         <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
           {skillGroups.map((group, i) => (
             <Reveal key={group.title} delay={i * 0.12} className="h-full">

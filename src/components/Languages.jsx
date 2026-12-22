@@ -19,9 +19,9 @@ function LanguageRow({ lang, index }) {
 
   return (
     <Reveal delay={index * 0.06}>
-      <div className="lang-row">
+      <div className="flex items-center gap-3.5 rounded-[14px] px-3 py-3.5 transition-colors duration-[250ms] hover:bg-skill-chip">
         <span
-          className="grid h-11 w-11 shrink-0 place-items-center rounded-xl border border-[var(--line)] bg-[var(--skill-chip-bg)]"
+          className="grid h-11 w-11 shrink-0 place-items-center rounded-xl border border-line bg-skill-chip"
           style={{ color: lang.color }}
         >
           <Icon size={21} aria-hidden="true" />
@@ -29,17 +29,17 @@ function LanguageRow({ lang, index }) {
 
         <div className="min-w-0 flex-1">
           <div className="flex items-baseline justify-between gap-3">
-            <span className="font-[family-name:var(--font-heading)] text-base font-semibold">
+            <span className="font-heading text-base font-semibold">
               {lang.name}
             </span>
-            <span className="font-[family-name:var(--font-mono)] text-[12px] uppercase tracking-[0.1em] text-[color:var(--muted)]">
+            <span className="font-mono text-[12px] uppercase tracking-[0.1em] text-muted">
               {lang.level}
             </span>
           </div>
 
-          <div className="lang-track mt-2.5">
+          <div className="mt-2.5 h-1.5 w-full overflow-hidden rounded-full bg-skill-chip">
             <motion.div
-              className="lang-fill"
+              className="h-full rounded-full"
               initial={{ width: 0 }}
               whileInView={{ width: `${lang.value}%` }}
               viewport={{ once: true, margin: '-60px' }}
@@ -49,7 +49,7 @@ function LanguageRow({ lang, index }) {
           </div>
         </div>
 
-        <span className="w-10 shrink-0 text-right font-[family-name:var(--font-mono)] text-sm text-[color:var(--muted)]">
+        <span className="w-10 shrink-0 text-right font-mono text-sm text-muted">
           {lang.value}%
         </span>
       </div>
@@ -61,7 +61,7 @@ export default function LanguagesPanel() {
   return (
     <div
       id="languages"
-      className="lang-panel grid scroll-mt-24 gap-x-10 gap-y-1 rounded-[var(--r)] border border-[var(--line)] p-6 shadow-[var(--shadow)] backdrop-blur-[18px] sm:p-8 md:grid-cols-2"
+      className="grid scroll-mt-24 gap-x-10 gap-y-1 rounded-card border border-line bg-glass p-6 shadow-soft backdrop-blur-[18px] sm:p-8 md:grid-cols-2"
     >
       {languages.map((lang, i) => (
         <LanguageRow key={lang.name} lang={lang} index={i} />

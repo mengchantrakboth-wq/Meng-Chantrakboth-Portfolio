@@ -27,12 +27,12 @@ export default function ThemeToggle() {
   return (
     <button
       type="button"
-      className="theme-btn"
+      className="grid h-9 w-9 place-items-center rounded-[9px] border border-line bg-glass text-ink transition duration-[250ms] hover:-rotate-12 hover:scale-105 hover:border-accent hover:text-accent"
       onClick={() => setTheme(next)}
       aria-label={`Switch to ${next} mode`}
       title={`Switch to ${next} mode`}
     >
-      {theme === 'dark' ? <Sun size={19} /> : <Moon size={19} />}
+      {theme === 'dark' ? <Sun size={20} /> : <Moon size={20} />}
     </button>
   )
 }
