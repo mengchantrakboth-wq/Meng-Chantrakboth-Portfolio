@@ -2,6 +2,7 @@ import { Check, Download } from 'lucide-react'
 import Reveal from './Reveal'
 import Magnetic from './Magnetic'
 import Avatar from './Avatar'
+import Cv from '../assets/cv.pdf'
 import { container, section, grad, badge, btnPrimary } from '../lib/ui'
 
 const points = [
@@ -71,7 +72,7 @@ export default function About() {
 
         {/* Put your CV at public/cv.pdf */}
         <Magnetic>
-          <a href="/cv.pdf" download className={btnPrimary}>
+          <a href={Cv} download className={btnPrimary}>
             <Download size={16} aria-hidden="true" /> DOWNLOAD CV
           </a>
         </Magnetic>
