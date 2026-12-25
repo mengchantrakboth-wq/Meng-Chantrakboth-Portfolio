@@ -28,7 +28,7 @@ export default function AnimatedBackground() {
   }, [reduce, mx, my])
 
   return (
-    <div className="fixed inset-0 -z-[1] overflow-hidden bg-base" aria-hidden="true">
+    <div className="fixed inset-0 -z-[1] overflow-hidden bg-canvas" aria-hidden="true">
       <motion.div
         className="absolute -inset-y-[15%] inset-x-0 animate-[gradShift_35s_ease-in-out_infinite] bg-[linear-gradient(125deg,var(--bg-grad-a)_0%,var(--bg-grad-b)_30%,var(--bg-grad-a)_52%,var(--bg-grad-c)_80%,var(--bg-grad-a)_100%)] bg-[length:200%_200%] opacity-90 will-change-[background-position]"
         style={{ y }}
