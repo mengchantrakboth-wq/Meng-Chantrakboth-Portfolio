@@ -26,11 +26,11 @@ npm run preview  # preview the production build
 - **Resume / CV:** replace `public/cv.pdf`
 - **Photo:** replace `public/profile1.webp` and keep the `Avatar` component defaults
 - **Theme colors & tokens:** CSS variables at the top of `src/styles/global.css` (`:root` and `[data-theme="light"]`)
-- **Social preview image:** replace `public/og.png`
+- **Social preview image:** replace `public/card_fullstack.png`
 
 ## Assets
 
 - `public/cv.pdf` — downloadable CV
 - `public/profile1.webp` — profile photo
-- `public/og.png` — Open Graph preview
+- `public/card_fullstack.png` — Open Graph / Twitter preview
 - `public/favicon.svg` — site icon
