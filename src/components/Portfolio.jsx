@@ -9,6 +9,7 @@ import CoffeeShop from '../assets/CoffeeShop.png'
 import Pos_Coffee_backend from '../assets/Pos_backend.png'
 import Christmas from '../assets/Christmas.png'
 import PhoneShop from '../assets/PhoneShop.png'
+import BackendphoneShop from '../assets/backend-phone.png'
 import { container, section, btnPrimary, btnGhost } from '../lib/ui'
 
 // Edit each project below. `image` (e.g. '/projects/p1.jpg'), `demo`, and
@@ -75,7 +76,7 @@ const projects = [
   {
     title: 'API Backend for Phone Shop',
     category: 'Backend Development',
-    image: PhoneShop,
+    image: BackendphoneShop,
     year: '2026',
     role: 'Backend Developer',
     description:
